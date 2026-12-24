@@ -22,6 +22,17 @@ function CategoryImage({ src, name }) {
   );
 }
 
+function ShelfTile({ image, title, text, action }) {
+  return (
+    <Link to="/san-pham" className="shelf-tile">
+      <img src={image} alt="" loading="lazy" decoding="async" />
+      <strong>{title}</strong>
+      <p>{text}</p>
+      <span>{action}<ArrowUpRight size={16} aria-hidden="true" /></span>
+    </Link>
+  );
+}
+
 export function HomeCategories({ categories, products }) {
   // Max 8 categories according to existing logic, excluding any combo categories
   const popular = shoppingCategories(categories)
@@ -96,6 +107,7 @@ export function HomeOffers({ products, onView }) {
           {offers.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} onView={onView} />
           ))}
+          <ShelfTile image="/images/avocado.jpg" title="Thêm chút xanh cho giỏ hàng?" text="Xem thêm các sản phẩm khác, so sánh giá và quy cách trước khi chọn." action="Xem cả cửa hàng" />
         </div>
       </div>
     </section>
@@ -210,6 +222,7 @@ export function HomeCollections({ home, onView }) {
           {products.map((product, index) => (
             <ProductCard key={product.id} product={product} index={index} onView={onView} />
           ))}
+          <ShelfTile image="/images/strawberries.jpg" title="Còn nhiều món đang chờ bạn." text="Dạo tiếp các kệ hàng và tìm món hợp với bữa ăn hôm nay." action="Đi chợ tiếp" />
         </div>
       ) : (
         <div className="moc-home-empty">

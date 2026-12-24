@@ -43,7 +43,7 @@ export function CheckoutDeliveryLocation({ address, value, onChange }) {
   }
   if (!address) return null;
   const selected = value?.address === address;
-  return <div className="!mt-4 space-y-3 rounded-xl border border-emerald-100 bg-emerald-50/50 p-4 text-xs">
+  return <div className="!mt-4 space-y-3 rounded-xl border border-emerald-100 bg-emerald-50/50 p-4 text-sm">
     <p role="status" className="flex items-center gap-2 text-emerald-900">{selected ? <CheckCircle2 size={16} /> : <MapPin size={16} />}{selected ? 'Đã xác định vị trí nhận hàng. Cửa hàng sẽ dùng vị trí này để tính giờ giao dự kiến.' : busy ? 'Đang tự xác định vị trí từ địa chỉ nhận hàng…' : 'Bạn chọn đúng vị trí nhận hàng trong các gợi ý bên dưới.'}</p>
     {!selected && !busy && results.length > 0 && <ul className="divide-y divide-emerald-100 rounded-lg bg-white">{results.map((item, index) => <li key={index}><button type="button" className="w-full p-3 text-left leading-6 hover:bg-emerald-50" onClick={() => { onChange({ ...item, address }); setError(''); }}>{item.label}</button></li>)}</ul>}
     {selected && <a className="inline-flex underline" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${value.latitude},${value.longitude}`}>Xem vị trí nhận trên bản đồ</a>}

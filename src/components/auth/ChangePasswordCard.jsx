@@ -16,9 +16,10 @@ export function ChangePasswordCard() {
     catch (failure) { setError(errorMessage(failure)); }
     finally { setBusy(false); }
   }
-  return <section className="!my-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
-    <h2 className="!font-sans !text-base font-semibold text-primary">Bảo mật tài khoản</h2>
-    <p className="!my-3 text-sm leading-7 text-stone-500">Xác thực qua email của tài khoản trước khi đổi mật khẩu. Tài khoản đăng nhập bằng Google cũng có thể thiết lập mật khẩu tại đây.</p>
+  return <section className="account-card">
+    <span className="account-card-icon" aria-hidden="true"><KeyRound size={22} /></span>
+    <h2>Bảo mật tài khoản</h2>
+    <p>Xác thực qua email của tài khoản trước khi đổi mật khẩu. Tài khoản đăng nhập bằng Google cũng có thể thiết lập mật khẩu tại đây.</p>
     {error && <p className="form-error !mb-3" role="alert">{error}</p>}
     <Button variant="outline" disabled={busy} onClick={() => challenge ? setOpen(true) : start()}>{busy ? <LoaderCircle size={16} className="animate-spin" /> : <KeyRound size={16} />}{challenge ? 'Tiếp tục xác thực' : 'Đổi mật khẩu'}</Button>
     {open && challenge && <PasswordOtpDialog purpose="change" challenge={challenge} onChallenge={setChallenge} onClose={() => setOpen(false)} onVerified={result => { rememberPasswordGrant(result, 'change', user.accountId); navigate('/doi-mat-khau'); }} />}

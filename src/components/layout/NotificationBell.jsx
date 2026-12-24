@@ -1,11 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, Check, Copy, Leaf, Package, Ticket, X, MessageCircle, RotateCcw } from 'lucide-react';
+import { Bell, BellOff, Check, ChevronRight, Copy, Inbox, Leaf, LogIn, Package, Ticket, X, MessageCircle, RotateCcw } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useNotifications } from '@/contexts/NotificationContext';
 import { hasRole, can } from '@/lib/permissions';
 import { PushNotificationSettings } from '@/components/customers/PushNotificationSettings';
 import { orderDateTime } from '@/lib/customerOrders';
+import '@/styles/notification-panel.css';
 
 const sources = { order: ['Đơn hàng', Package], product: ['Sản phẩm mới', Leaf], promotion: ['Ưu đãi', Ticket], stock: ['Cảnh báo kho', Bell], feedback: ['Phản hồi', MessageCircle], return: ['Đổi trả', RotateCcw] };
 export function NotificationBell({ storefront = false }) {
@@ -38,11 +39,48 @@ export function NotificationBell({ storefront = false }) {
     (staff && ['order', 'feedback', 'return'].includes(source)) ||
     (storefront && source !== 'stock') || inbox.items.some(item => item.source === source));
   return <div ref={root} className="relative"><button ref={button} type="button" className="icon-button relative" aria-label={inbox.unread ? `Thông báo, ${inbox.unread} tin chưa đọc` : 'Thông báo'} aria-haspopup="dialog" aria-expanded={open} onClick={() => { setOpen((value) => !value); setError(''); if (!open) inbox.reloadInbox({ background: true }); }}><Bell size={21} />{inbox.unread > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full border border-white bg-red-500 px-1 text-[9px] font-semibold text-white motion-safe:animate-pulse" aria-hidden="true">{inbox.unread > 99 ? '99+' : inbox.unread}</span>}</button>
-    {open && <section role="dialog" aria-labelledby={titleId} className="fixed left-3 right-3 top-24 z-[45] max-h-[75dvh] w-auto overflow-y-auto rounded-2xl border border-line bg-white text-primary shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-[calc(100%+12px)] sm:w-[380px]"><div className="flex items-center justify-between border-b border-line p-4"><div><h2 id={titleId} className="!font-sans !text-base !font-semibold">Thông báo của bạn</h2><p className="!mt-1 text-[10px] text-stone-400">{inbox.unread} thông báo chưa đọc</p></div><button type="button" className="icon-button" aria-label="Đóng thông báo" onClick={() => setOpen(false)}><X size={17} /></button></div>
-      <div className="flex gap-1 overflow-x-auto border-b border-line p-2" aria-label="Loại thông báo">{[['all', 'Tất cả'], ...visibleSources.map(([key, [label]]) => [key, label])].map(([key, label]) => <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)} className={`whitespace-nowrap rounded-lg px-3 py-2 text-[10px] ${tab === key ? 'bg-sage font-semibold text-primary' : 'text-stone-500 hover:bg-stone-50'}`}>{label}{key !== 'all' && categoryUnread(key) > 0 && <span className="ml-1.5 rounded-full bg-rose-100 px-1.5 py-0.5 font-semibold text-rose-800">{categoryUnread(key) > 99 ? '99+' : categoryUnread(key)}</span>}</button>)}</div>
-      <div aria-live="polite">{inbox.inboxLoading && <p className="p-4 text-sm">Đang tải thông báo…</p>}{(error || inbox.inboxError) && <p role="status" className="p-4 text-xs leading-6 text-amber-800">{error || 'Một nguồn thông báo chưa cập nhật được. Vui lòng thử lại.'}</p>}{!inbox.inboxLoading && !items.length && <p className="p-5 text-sm leading-7 text-stone-500">Chưa có thông báo trong mục này.</p>}</div>
-      <ul className="divide-y divide-line">{items.map((item) => { const [label, Icon] = sources[item.source] || ['Cập nhật', Bell]; return <li key={item.key} className={item.read ? '' : 'bg-[#f6f9f1]'}><button type="button" disabled={busy} onClick={() => view(item)} className="flex w-full gap-3 p-4 text-left transition-colors hover:bg-sage"><span className={`!mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl ${item.source === 'promotion' ? 'bg-amber-100 text-amber-700' : 'bg-[#E8EFDF] text-[#6D8953]'}`}><Icon size={16} /></span><span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><span className="text-[9px] text-stone-400">{label}</span>{!item.read && <span className="h-1.5 w-1.5 rounded-full bg-red-500" aria-label="Chưa đọc" />}</span><strong className="!mt-1 block break-words !text-xs !font-semibold">{item.title}</strong><span className="!mt-1 block text-[11px] leading-6 text-stone-500">{item.message}</span>{item.createdAt && <span className="!mt-1 block text-[9px] text-stone-400">{orderDateTime(item.createdAt)}</span>}</span></button>{item.promotionCode && <div className="px-4 pb-3 pl-[60px]"><button type="button" className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-[#CBD8BD] px-2 py-1.5 text-[10px] font-medium" onClick={() => copy(item.promotionCode)}>{copied === item.promotionCode ? <Check size={12} /> : <Copy size={12} />}{copied === item.promotionCode ? 'Đã sao chép' : `Sao chép ${item.promotionCode}`}</button></div>}</li>; })}</ul>
-      <footer className="space-y-2 border-t border-line p-4 text-xs">{hasRole(user, 'CUSTOMER')&&<PushNotificationSettings compact />}{!user && <p className="leading-6 text-stone-500"><Link className="font-medium text-primary underline" to="/dang-nhap" onClick={() => setOpen(false)}>Đăng nhập</Link> để xem mã giảm giá và theo dõi thông báo đơn hàng riêng của bạn.</p>}{hasRole(user, 'CUSTOMER') && <Link to="/don-hang" className="block font-medium underline" onClick={() => setOpen(false)}>Xem đơn hàng của tôi</Link>}{hasRole(user, 'ADMIN', 'WAREHOUSE_STAFF') && <Link className="block underline" to="/admin/notifications" onClick={() => setOpen(false)}>Mở hộp thư cảnh báo kho</Link>}<p className="text-[10px] leading-5 text-stone-400">{user ? 'Phản hồi, đổi trả và thông báo quản lý đơn được lưu theo tài khoản. Tự cập nhật khi bạn đang mở website.' : 'Đăng nhập để nhận thông báo dành cho bạn.'}</p></footer>
+    {open && <section role="dialog" aria-labelledby={titleId} className="notice-panel">
+      <header className="notice-head">
+        <span className="notice-head-icon" aria-hidden="true"><Bell size={20} /></span>
+        <div><h2 id={titleId}>Thông báo của bạn</h2><p>{inbox.unread ? `${inbox.unread} thông báo chưa đọc` : 'Bạn đã xem hết thông báo'}</p></div>
+        <button type="button" className="notice-close" aria-label="Đóng thông báo" onClick={() => setOpen(false)}><X size={17} /></button>
+      </header>
+      <div className="notice-tabs" role="group" aria-label="Loại thông báo">{[['all', ['Tất cả', Inbox]], ...visibleSources].map(([key, [label, Icon]]) => {
+        const count = key === 'all' ? 0 : categoryUnread(key);
+        return <button key={key} type="button" aria-pressed={tab === key} onClick={() => setTab(key)}><Icon size={14} aria-hidden="true" />{label}{count > 0 && <span>{count > 99 ? '99+' : count}</span>}</button>;
+      })}</div>
+      <div className="notice-scroll">
+        <div aria-live="polite">
+          {inbox.inboxLoading && <p className="notice-message">Đang tải thông báo…</p>}
+          {(error || inbox.inboxError) && <p role="status" className="notice-message notice-message--warning">{error || 'Một nguồn thông báo chưa cập nhật được. Vui lòng thử lại.'}</p>}
+          {!inbox.inboxLoading && !items.length && <div className="notice-empty"><span aria-hidden="true"><BellOff size={26} strokeWidth={1.5} /></span><strong>Chưa có thông báo trong mục này.</strong><p>Khi có tin mới, bạn sẽ thấy ngay tại đây.</p></div>}
+        </div>
+        <ul className="notice-list" key={tab}>{items.map((item, index) => {
+          const [label, Icon] = sources[item.source] || ['Cập nhật', Bell];
+          // Product notices share one generic title, so lead with the product itself.
+          const product = item.source === 'product' && item.message;
+          return <li key={item.key} className={item.read ? '' : 'is-unread'} style={{ '--i': Math.min(index, 8) }}>
+            <button type="button" className="notice-item" disabled={busy} onClick={() => view(item)}>
+              <span className={`notice-icon notice-icon--${item.source}`} aria-hidden="true"><Icon size={18} /></span>
+              <span className="notice-copy">
+                <span className="notice-label">{label}{!item.read && <i aria-label="Chưa đọc" />}</span>
+                <strong>{product ? item.message : item.title}</strong>
+                <span className="notice-text">{product ? item.title : item.message}</span>
+                {item.createdAt && <time>{orderDateTime(item.createdAt)}</time>}
+              </span>
+              <ChevronRight size={16} className="notice-arrow" aria-hidden="true" />
+            </button>
+            {item.promotionCode && <button type="button" className="notice-code" onClick={() => copy(item.promotionCode)}>{copied === item.promotionCode ? <Check size={13} /> : <Copy size={13} />}{copied === item.promotionCode ? 'Đã sao chép' : `Sao chép ${item.promotionCode}`}</button>}
+          </li>;
+        })}</ul>
+        {hasRole(user, 'CUSTOMER') && <div className="notice-push"><PushNotificationSettings compact /></div>}
+      </div>
+      <footer className="notice-foot">
+        {!user && <><p>Đăng nhập để xem mã giảm giá và theo dõi thông báo đơn hàng riêng của bạn.</p><Link className="notice-cta" to="/dang-nhap" onClick={() => setOpen(false)}><LogIn size={16} />Đăng nhập</Link></>}
+        {hasRole(user, 'CUSTOMER') && <Link to="/don-hang" className="notice-cta" onClick={() => setOpen(false)}><Package size={16} />Xem đơn hàng của tôi</Link>}
+        {hasRole(user, 'ADMIN', 'WAREHOUSE_STAFF') && <Link className="notice-cta" to="/admin/notifications" onClick={() => setOpen(false)}>Mở hộp thư cảnh báo kho</Link>}
+        {user && <p>Thông báo được lưu theo tài khoản và tự cập nhật khi bạn đang mở website.</p>}
+      </footer>
     </section>}
   </div>;
 }

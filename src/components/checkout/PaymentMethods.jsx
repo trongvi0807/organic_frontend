@@ -10,10 +10,10 @@ function paymentDescription(key, fulfillment) {
 
 export function PaymentMethods({ methods, value, onChange, disabled, fulfillment }) {
   return <fieldset disabled={disabled} aria-label="Chọn phương thức thanh toán">
-    <div className="divide-y divide-line">{Object.entries(paymentNames).map(([key, label]) => <label key={key} className={`flex min-h-20 cursor-pointer items-center gap-3 px-1 py-4 text-xs ${!methods[key] ? 'opacity-45' : ''}`}>
-      <PaymentBrand gateway={key} className={value === key ? 'border-emerald-300 ring-2 ring-emerald-50' : ''} />
-      <span className="min-w-0 flex-1"><strong className="block text-xs font-semibold leading-5">{key === 'cod' && fulfillment === 'pickup' ? 'Thanh toán tại cửa hàng' : label}</strong><small className="!mt-1 block text-[10px] leading-5 text-stone-500">{!methods[key] ? 'Hiện chưa khả dụng' : paymentDescription(key, fulfillment)}</small></span>
-      <input type="radio" name="payment-method" required value={key} checked={value === key} disabled={!methods[key]} onChange={() => onChange(key)} className="size-4 shrink-0 accent-primary" />
+    <div className="pay-options">{Object.entries(paymentNames).map(([key, label]) => <label key={key} className={`pay-option${value === key ? ' is-chosen' : ''}${methods[key] ? '' : ' is-off'}`}>
+      <PaymentBrand gateway={key} className="!h-12 !w-16 !rounded-xl" />
+      <span><strong>{key === 'cod' && fulfillment === 'pickup' ? 'Thanh toán tại cửa hàng' : label}</strong><small>{!methods[key] ? 'Hiện chưa khả dụng' : paymentDescription(key, fulfillment)}</small></span>
+      <input type="radio" name="payment-method" required value={key} checked={value === key} disabled={!methods[key]} onChange={() => onChange(key)} />
     </label>)}</div>
   </fieldset>;
 }

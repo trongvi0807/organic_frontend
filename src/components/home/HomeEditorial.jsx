@@ -1,6 +1,7 @@
-import { ArrowRight, ArrowUpRight, BookOpen, Leaf, MapPin, Plus, ShieldCheck, Sprout } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Leaf, MapPin, Phone, Plus, RotateCcw, ShieldCheck, ShoppingBag, Sprout, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/common/Reveal';
+import { FOOTER_CONFIG } from '@/constants/footer';
 
 const discoverySteps = [
   { title: 'Chọn điều bạn cần', description: 'Khám phá theo danh mục, đối chiếu giá và chọn quy cách phù hợp với bữa ăn của bạn.', icon: Leaf },
@@ -16,7 +17,6 @@ const readingGuides = [
     image: '/images/vegetables.jpg',
     alt: 'Rau củ xanh cho chủ đề tìm hiểu nguồn gốc sản phẩm',
     href: '/ve-cua-hang#chung-nhan',
-    tone: 'bg-[#edf2e4]',
   },
   {
     title: 'Chăm chút bữa ăn mỗi ngày.',
@@ -25,7 +25,6 @@ const readingGuides = [
     image: '/images/nuts.jpg',
     alt: 'Các loại hạt dùng trong bữa ăn đa dạng',
     href: '/diem-noi-bat#dinh-duong',
-    tone: 'bg-[#f6eee2]',
   },
   {
     title: 'Một thói quen nhỏ, ít rác hơn.',
@@ -34,8 +33,13 @@ const readingGuides = [
     image: '/images/tea.jpg',
     alt: 'Trà thảo mộc gợi cảm hứng sống gần thiên nhiên',
     href: '/diem-noi-bat#bao-bi',
-    tone: 'bg-[#f0edf2]',
   },
+];
+
+const supportLinks = [
+  { to: '/chinh-sach-giao-hang', label: 'Chính sách giao hàng', icon: Truck },
+  { to: '/chinh-sach-doi-tra', label: 'Chính sách đổi trả', icon: RotateCcw },
+  { to: '/huong-dan-mua-hang', label: 'Hướng dẫn mua hàng', icon: ShoppingBag },
 ];
 
 function EditorialLink({ to, children }) {
@@ -129,28 +133,17 @@ function ValuesSection({ highlights }) {
           </Link>
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="home-values">
           {items.map((item, index) => {
             const Icon = published.length ? icons[index % icons.length] : item.icon;
             return (
-              <Reveal
-                as="article"
-                key={`${item.title}-${index}`}
-                delay={(index % 3) * 60}
-                className={`moc-home-value-card rounded-[1.75rem] border border-[#e2e8da] p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                  index % 3 === 0 ? 'bg-[#f0f4ea]' : index % 3 === 1 ? 'bg-[#f7efe4]' : 'bg-[#f1edf2]'
-                }`}
-              >
-                <div className="!mb-7 flex items-center justify-between">
-                  <span className="flex size-13 items-center justify-center rounded-2xl border border-[#1B4D2E]/20 bg-white/70 text-[#1B4D2E] shadow-sm">
-                    <Icon size={26} strokeWidth={1.3} aria-hidden="true" />
-                  </span>
-                  <span className="font-serif text-3xl font-semibold text-[#1B4D2E]/30" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+              <Reveal as="article" key={`${item.title}-${index}`} delay={(index % 3) * 90} className={`home-value home-value--${index % 3}`}>
+                <Icon className="home-value-art" strokeWidth={0.8} aria-hidden="true" />
+                <span className="home-value-icon"><Icon size={28} strokeWidth={1.5} aria-hidden="true" /></span>
+                <div>
+                  <h3>{item.title}</h3>
+                  {item.description && <p>{item.description}</p>}
                 </div>
-                <h3 className="font-serif text-2xl font-medium leading-snug text-[#1B4D2E]">{item.title}</h3>
-                {item.description && <p className="!mt-4 text-sm leading-7 text-[#56695b]">{item.description}</p>}
               </Reveal>
             );
           })}
@@ -179,42 +172,18 @@ function ReadingSection() {
           </p>
         </Reveal>
 
-        <div className="grid gap-7 md:grid-cols-3">
+        <div className="home-reading">
           {readingGuides.map((guide, index) => (
-            <Reveal as="article" key={guide.href} delay={index * 70} className="moc-home-reading-card group min-w-0">
-              <Link
-                to={guide.href}
-                className={`block overflow-hidden rounded-[1.75rem] border border-[#e3ebd9] shadow-sm ${guide.tone}`}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <img
-                  src={guide.image}
-                  alt={guide.alt || guide.title}
-                  loading="lazy"
-                  decoding="async"
-                  width="600"
-                  height="450"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-104"
-                />
+            <Reveal as="article" key={guide.href} delay={index * 90} className="home-reading-item">
+              <Link to={guide.href} className="home-reading-card">
+                <img src={guide.image} alt={guide.alt} loading="lazy" decoding="async" width="600" height="450" />
+                <span className="home-reading-tag">{guide.category}</span>
+                <div>
+                  <h3>{guide.title}</h3>
+                  <p>{guide.description}</p>
+                  <span className="home-reading-more">Tìm hiểu thêm<ArrowRight size={16} aria-hidden="true" /></span>
+                </div>
               </Link>
-              <div className="px-1 pb-1 pt-6">
-                <p className="!mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-[#1B4D2E]">{guide.category}</p>
-                <h3 className="font-serif text-2xl font-medium leading-snug text-[#1B4D2E]">
-                  <Link to={guide.href} className="transition-colors hover:text-[#327a4a]">
-                    {guide.title}
-                  </Link>
-                </h3>
-                <p className="!mt-3 text-sm leading-7 text-[#56695b]">{guide.description}</p>
-                <Link
-                  to={guide.href}
-                  className="!mt-4 inline-flex min-h-11 items-center gap-2 text-xs font-bold text-[#1B4D2E] transition-colors hover:text-[#327a4a]"
-                  aria-label={`Tìm hiểu thêm: ${guide.title}`}
-                >
-                  <span>Tìm hiểu thêm</span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
             </Reveal>
           ))}
         </div>
@@ -229,36 +198,27 @@ function QuestionsSection({ faqs }) {
 
   return (
     <section className="moc-home-questions py-16 sm:py-20" aria-labelledby="moc-home-questions-title">
-      <div className="container grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-        <Reveal>
-          <span className="!mb-4 flex size-13 items-center justify-center rounded-2xl bg-[#edf2e4] text-[#1B4D2E] shadow-sm">
-            <Leaf size={24} strokeWidth={1.4} aria-hidden="true" />
-          </span>
-          <p className="!mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B4D2E]">CÙNG BẠN TÌM HIỂU</p>
-          <h2 id="moc-home-questions-title" className="font-serif text-3xl font-medium leading-snug text-[#1B4D2E] sm:text-[38px]">
-            Bạn hỏi,<br />
-            <em className="font-normal text-[#5b7847]">organicfood.vn giải đáp.</em>
-          </h2>
-          <p className="!mt-5 max-w-xs text-sm leading-7 text-[#56695b]">
-            Một vài thông tin hữu ích về cách đóng gói, giao nhận và cam kết chất lượng của chúng tôi.
-          </p>
+      <div className="container home-faq-layout">
+        <Reveal className="home-faq-intro">
+          <p className="moc-home-kicker">CÙNG BẠN TÌM HIỂU</p>
+          <h2 id="moc-home-questions-title">Bạn hỏi,<br /><em>organicfood.vn giải đáp.</em></h2>
+          <p>Chưa thấy câu trả lời bạn cần? Gọi cho cửa hàng hoặc để lại phản hồi, chúng tôi sẽ hỗ trợ.</p>
+          <div className="home-faq-actions">
+            <a href={`tel:${FOOTER_CONFIG.phone}`} className="home-faq-call"><Phone size={18} aria-hidden="true" /><span><small>Tổng đài tư vấn</small>{FOOTER_CONFIG.phoneDisplay}</span></a>
+            <Link to="/phan-hoi">Gửi phản hồi <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
         </Reveal>
 
-        <Reveal delay={60} className="min-w-0 border-t border-[#dce3d4]">
+        <Reveal delay={80} className="home-faq-list">
           {published.map((item, index) => (
-            <details key={`${item.question}-${index}`} className="group border-b border-[#dce3d4] py-1">
-              <summary className="flex min-h-18 cursor-pointer list-none items-center justify-between gap-5 py-5 text-sm font-semibold leading-6 text-[#1F3324] transition-colors hover:text-[#1B4D2E] [&::-webkit-details-marker]:hidden">
-                <span>{item.question}</span>
-                <Plus
-                  size={19}
-                  strokeWidth={1.8}
-                  className="shrink-0 text-[#1B4D2E] transition-transform duration-300 group-open:rotate-45 motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="pb-6 pr-8 text-sm leading-8 text-[#56695b]">{item.answer}</p>
+            <details key={`${item.question}-${index}`} open={index === 0}>
+              <summary><span>{item.question}</span><i aria-hidden="true"><Plus size={19} strokeWidth={2} /></i></summary>
+              <p>{item.answer}</p>
             </details>
           ))}
+          <nav className="home-faq-links" aria-label="Thông tin hỗ trợ mua hàng">
+            {supportLinks.map(({ to, label, icon: Icon }) => <Link key={to} to={to}><Icon size={22} strokeWidth={1.6} aria-hidden="true" /><span>{label}</span><ArrowUpRight size={16} aria-hidden="true" /></Link>)}
+          </nav>
         </Reveal>
       </div>
     </section>

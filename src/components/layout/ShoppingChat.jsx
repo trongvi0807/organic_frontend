@@ -54,7 +54,7 @@ export function ShoppingChat({ user }) {
   }
 
   if (DEMO_MODE) return null;
-  return <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+  return <div className="store-chat fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
     {open && <section role="dialog" aria-label="Trợ lý Organic Food" className="mb-3 flex h-[min(34rem,70dvh)] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xl" onKeyDown={event => { if (event.key === 'Escape') close(); }}>
       <header className="flex items-center justify-between gap-2 bg-primary px-4 py-3 text-white">
         <div><strong>Trợ lý Organic Food</strong><p className="!mt-1 text-xs text-white/85">Tư vấn sản phẩm và theo dõi đơn hàng</p></div>

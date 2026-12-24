@@ -12,7 +12,7 @@ export function useSlideshow(count, durationMs) {
   const autoplay = count > 1 && !reducedMotion;
   const go = (target) => setPosition((old) => ({ index: ((target % count) + count) % count, turn: old.turn + 1 }));
   return {
-    index, paused, autoplay, go,
+    index, count, paused, autoplay, go,
     running: autoplay && !paused && !held,
     next: () => go(index + 1),
     previous: () => go(index - 1),

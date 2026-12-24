@@ -1,7 +1,7 @@
 import { SaleExpiry } from '@/components/products/SaleOptionPicker';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Check, Leaf, Plus, ShoppingBag, TicketPercent } from 'lucide-react';
+import { ArrowUpRight, Check, CircleAlert, Leaf, Plus, ShoppingBag, TicketPercent } from 'lucide-react';
 import { toast } from 'sonner';
 import { useShop } from '@/contexts/ShopContext';
 import { useStoreOffers } from '@/hooks/useStoreOffers';
@@ -95,14 +95,14 @@ export function PromotionCard({ offer, mode = 'home', productId, now = Date.now(
   const terms = <div className="store-offer-terms"><span>Đến {endDate(offer.endsAt)}</span>{Number(offer.minOrderValue) > 0 && <span>Đơn từ {currency(offer.minOrderValue)}</span>}{offer.maxDiscountAmount != null && <span>Giảm tối đa {currency(offer.maxDiscountAmount)}/đơn</span>}{offer.productCount > offer.products.length && <span>Và {offer.productCount - offer.products.length} sản phẩm khác</span>}</div>;
   const pricing = combo && !completing && <div className="store-offer-pricing"><div><small>Giá combo theo quy cách đã chọn</small><strong>{currency(estimate.total)}</strong>{estimate.discount > 0 && <del>{currency(estimate.subtotal)}</del>}</div>{estimate.discount > 0 && <span>Tiết kiệm {currency(estimate.discount)}</span>}</div>;
   const action = <>
-    {combo ? <><button type="button" className="store-offer-action" disabled={busy || cartBusy || cartLoading || !cartAllowed || !!stockError || !offerActive(offer, now) || completing && !additions.length && promoCode === offer.promotionCode} onClick={add}>{busy ? 'Đang thêm…' : completing && !progress.missing.length ? <><Check size={17} />{promoCode === offer.promotionCode ? 'Đã chọn mã này' : `Chọn mã ${offer.promotionCode}`}</> : <><ShoppingBag size={17} />{completing ? 'Thêm món còn thiếu' : 'Thêm combo vào giỏ'}</>}</button><p className="store-offer-footnote">{stockError || (completing ? 'Chỉ tính các món đã chọn. Ưu đãi được kiểm tra lại khi thanh toán.' : 'Ưu đãi áp dụng khi mua đủ sản phẩm trong combo.')}</p></>
+    {combo ? <><button type="button" className="store-offer-action" disabled={busy || cartBusy || cartLoading || !cartAllowed || !!stockError || !offerActive(offer, now) || completing && !additions.length && promoCode === offer.promotionCode} onClick={add}>{busy ? 'Đang thêm…' : completing && !progress.missing.length ? <><Check size={17} />{promoCode === offer.promotionCode ? 'Đã chọn mã này' : `Chọn mã ${offer.promotionCode}`}</> : <><ShoppingBag size={17} />{completing ? 'Thêm món còn thiếu' : 'Thêm combo vào giỏ'}</>}</button><p className={`store-offer-footnote${stockError ? ' is-short' : ''}`}>{stockError && <CircleAlert size={17} aria-hidden="true" />}{stockError || (completing ? 'Chỉ tính các món đã chọn. Ưu đãi được kiểm tra lại khi thanh toán.' : 'Ưu đãi áp dụng khi mua đủ sản phẩm trong combo.')}</p></>
       : <Link className="store-offer-action" to={productHref(offer.products[0])}>Chọn sản phẩm <ArrowUpRight size={17} /></Link>}
     {error && <p role="alert" className="store-offer-error">{error}</p>}
   </>;
   return <article className={`store-offer ${banner ? 'store-offer--banner' : completing ? 'store-offer--compact' : ''}`}>
     {banner ? <>
       <div className="store-offer-copy">{heading}{pricing}{terms}{action}</div>
-      <div className="store-offer-visual"><div className="store-offer-visual-heading"><span><Leaf size={14} aria-hidden="true" />Chọn cùng nhau</span><span>{offer.products.length} sản phẩm trong combo</span></div>{products}</div>
+      <div className="store-offer-visual">{estimate.discount > 0 && <span className="store-offer-stamp" aria-hidden="true"><small>Tiết kiệm</small>{currency(estimate.discount)}</span>}<div className="store-offer-visual-heading"><span><Leaf size={14} aria-hidden="true" />Chọn cùng nhau</span><span>{offer.products.length} sản phẩm trong combo</span></div>{products}</div>
     </> : <>{heading}{products}{terms}{pricing}{action}</>}
   </article>;
 }

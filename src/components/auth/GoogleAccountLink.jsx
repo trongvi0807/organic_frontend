@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
@@ -7,9 +8,10 @@ import { GoogleIdentityButton } from './GoogleIdentityButton';
 
 export function GoogleAccountLink() {
   const [open, setOpen] = useState(false);
-  return <section className="!my-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
-    <h2 className="!font-sans !text-base font-semibold text-primary">Đăng nhập bằng Google</h2>
-    <p className="!my-3 text-sm leading-7 text-stone-500">Liên kết Google có cùng email với hồ sơ để lần sau đăng nhập thuận tiện hơn. Đơn hàng và điểm thành viên vẫn thuộc tài khoản hiện tại.</p>
+  return <section className="account-card">
+    <span className="account-card-icon account-card-icon--link" aria-hidden="true"><Link2 size={22} /></span>
+    <h2>Đăng nhập bằng Google</h2>
+    <p>Liên kết Google có cùng email với hồ sơ để lần sau đăng nhập thuận tiện hơn. Đơn hàng và điểm thành viên vẫn thuộc tài khoản hiện tại.</p>
     <Button variant="outline" onClick={() => setOpen(true)}>Liên kết Google</Button>
     {open && <LinkDialog onClose={() => setOpen(false)} />}
   </section>;

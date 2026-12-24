@@ -15,6 +15,7 @@ import { FOOTER_CONFIG } from '@/constants/footer';
 import { PromotionBanners } from '@/components/promotions/PromotionBanners';
 import '@/styles/home-page.css';
 import '@/styles/home-showcase.css';
+import '@/styles/home-details.css';
 
 const trustPillLinks = [
   { icon: Sprout, title: 'Hiểu rõ nguồn gốc', text: 'Vùng trồng & cơ sở sản xuất', to: '/ve-cua-hang' },
@@ -80,13 +81,13 @@ export default function HomePage() {
               <Reveal key={title} delay={idx * 35}>
                 <Link to={to} className="moc-home-trust-card">
                   <span className="moc-home-trust-icon">
-                    <Icon size={22} strokeWidth={1.4} />
+                    <Icon size={26} strokeWidth={1.5} />
                   </span>
                   <div className="moc-home-trust-text">
                     <strong>{title}</strong>
                     <small>{text}</small>
                   </div>
-                  <ArrowUpRight size={14} className="moc-home-trust-arrow" />
+                  <ArrowUpRight size={16} className="moc-home-trust-arrow" />
                 </Link>
               </Reveal>
             ))}
@@ -119,6 +120,7 @@ export default function HomePage() {
 
       {/* 9. CONTACT & STORE CTA */}
       <Reveal as="section" className="moc-home-contact" aria-labelledby="home-contact-title">
+        <img className="moc-home-contact-photo" src="/images/vegetables.jpg" alt="" loading="lazy" decoding="async" />
         <div className="container">
           <div className="moc-home-contact-info">
             <span className="moc-home-kicker">GHÉ ORGANICFOOD.VN, THÊM MỘT CHÚT XANH</span>
