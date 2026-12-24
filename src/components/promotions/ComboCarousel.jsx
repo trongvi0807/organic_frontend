@@ -136,7 +136,11 @@ export function ComboCarousel({ offers, children, busy = false, autoplayMs = 400
           </div>
         ))}
       </div>
-
+      {offers.length > 1 && (
+        <span className="combo-carousel-progress" aria-hidden="true">
+          {!focused && !hovered && !reducedMotion && !busy && <i key={`${offers[active].id}-${restart}`} style={{ "--slide-duration": `${autoplayMs}ms` }} />}
+        </span>
+      )}
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { useProductAvailability } from '@/hooks/useProductAvailability';
 import { storeCategoryLabel } from '@/lib/storeCategoryTree';
 import { catalogService } from '@/services/client/catalogService';
 import { useResource } from '@/hooks/useResource';
+import { flyToCart } from '@/lib/flyToCart';
 
 export function ProductCard({ product: inputProduct, onView, index = 0, categories, hideWhenUnavailable = true }) {
   let product = inputProduct;
@@ -26,11 +27,11 @@ export function ProductCard({ product: inputProduct, onView, index = 0, categori
   const stock = preferred?.availableQuantity ?? availability.quantity;
   const comboOnly = choices.length > 0 && !preferred;
   const categoryLabel = storeCategoryLabel(categories || categoryTree.data || home?.data?.categories || [], product.categoryId, product.categoryName);
-  const [adding, setAdding] = useState(false), [added, setAdded] = useState(false), locked = useRef(false), timer = useRef(null), mounted = useRef(true);
+  const [adding, setAdding] = useState(false), [added, setAdded] = useState(false), locked = useRef(false), photo = useRef(null), timer = useRef(null), mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; clearTimeout(timer.current); }; }, []);
   async function add() {
     if (locked.current || stock === 0) return; locked.current = true; setAdding(true);
-    try { const success = await addToCart({ ...product, stock }); if (success && mounted.current) { setAdded(true); availability.reload(); clearTimeout(timer.current); timer.current = setTimeout(() => setAdded(false), 2200); } }
+    try { const success = await addToCart({ ...product, stock }); if (success && mounted.current) { flyToCart(photo.current); setAdded(true); availability.reload(); clearTimeout(timer.current); timer.current = setTimeout(() => setAdded(false), 2200); } }
     catch { toast.error('Chưa thêm được sản phẩm vào giỏ. Vui lòng thử lại.'); }
     finally { locked.current = false; if (mounted.current) setAdding(false); }
   }
@@ -42,7 +43,7 @@ export function ProductCard({ product: inputProduct, onView, index = 0, categori
   if (hideWhenUnavailable && stock === 0 && availability.quantities) return null;
   return <Reveal as="article" className="product-card" delay={(index % 4) * 45}>
     <div className="product-image">
-      <Link className="product-image-link" to={productHref(product)} aria-label={`Xem ${product.productName}`}><img src={product.imageUrl || '/images/vegetables.jpg'} alt={product.productName} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/vegetables.jpg'; }} /></Link>
+      <Link className="product-image-link" to={productHref(product)} aria-label={`Xem ${product.productName}`}><img ref={photo} src={product.imageUrl || '/images/vegetables.jpg'} alt={product.productName} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/vegetables.jpg'; }} /></Link>
       {badge && <span className={cn('product-badge', badge.startsWith('-') && 'badge-sale')}>{badge}</span>}
       <button className={cn('favorite-button', favorite && 'is-favorite')} aria-label={`${favorite ? 'Bỏ yêu thích' : 'Yêu thích'} ${product.productName}`} aria-pressed={favorite} onClick={() => toggleFavorite(product.id)}><Heart size={17} fill={favorite ? 'currentColor' : 'none'} /></button>
       {organicVerified && <Link to={`${productHref(product)}#chung-nhan`} className="organic-label" aria-label={`Xem chứng nhận của ${product.productName}`}><Leaf size={11} />Có chứng nhận hợp lệ</Link>}

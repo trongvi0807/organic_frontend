@@ -52,11 +52,9 @@ export function HomeCategories({ categories, products }) {
         {popular.map((item, index) => (
           <Reveal key={item.id} delay={(index % 4) * 45}>
             <Link to={categoryHref(item.id)} className={`moc-home-category-card moc-home-tone-${index % 4}`}>
-              <div className="moc-home-category-image-wrap">
-                <span className="moc-home-category-image">
-                  <CategoryImage key={imageFor(item, products)} src={imageFor(item, products)} name={item.name} />
-                </span>
-              </div>
+              <span className="moc-home-category-image">
+                <CategoryImage key={imageFor(item, products)} src={imageFor(item, products)} name={item.name} />
+              </span>
               <h3 className="moc-home-category-name">{item.name}</h3>
               <span className="moc-home-category-count">
                 {item.productCount} sản phẩm

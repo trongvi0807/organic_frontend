@@ -6,12 +6,15 @@ import { Reveal } from '@/components/common/Reveal';
 import { ResourceState } from '@/components/common/ResourceState';
 import { ProductDetail } from '@/components/products/ProductDetail';
 import { HomeHero } from '@/components/home/HomeHero';
+import { HomeTicker } from '@/components/home/HomeTicker';
+import { HomeSpotlight } from '@/components/home/HomeSpotlight';
 import { HomeCategories, HomeCategoryStories, HomeCollections, HomeOffers } from '@/components/home/HomeShopping';
 import { HomeEditorial } from '@/components/home/HomeEditorial';
 import { HomeCertifications } from '@/components/home/HomeCertifications';
 import { FOOTER_CONFIG } from '@/constants/footer';
 import { PromotionBanners } from '@/components/promotions/PromotionBanners';
 import '@/styles/home-page.css';
+import '@/styles/home-showcase.css';
 
 const trustPillLinks = [
   { icon: Sprout, title: 'Hiểu rõ nguồn gốc', text: 'Vùng trồng & cơ sở sản xuất', to: '/ve-cua-hang' },
@@ -66,7 +69,8 @@ export default function HomePage() {
   return (
     <div className="home-page">
       {/* 1. HERO BANNER */}
-      <HomeHero content={content} exploreHref={home.categories?.length ? '#kham-pha-danh-muc' : '#san-pham'} />
+      <HomeHero content={content} />
+      <HomeTicker home={home} />
 
       {/* 2. TRUST & DISCOVERY PILLS */}
       <section className="moc-home-trust-bar" aria-label="Cam kết thương hiệu & Hướng dẫn mua sắm">
@@ -95,6 +99,9 @@ export default function HomePage() {
 
       {/* 4. BANNER COMBO TIẾT KIỆM (Combo Carousel 4s) */}
       <PromotionBanners />
+
+      {/* SẢN PHẨM TÂM ĐIỂM TỰ CHUYỂN */}
+      <HomeSpotlight home={home} onView={setSelected} />
 
       {/* 5. ƯU ĐÃI THỰC TẾ "CHỌN ĐIỀU LÀNH, THÊM TIẾT KIỆM" */}
       <HomeOffers products={home.discountedProducts || []} onView={setSelected} />

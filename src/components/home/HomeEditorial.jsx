@@ -78,52 +78,25 @@ function OriginChips({ origins }) {
   );
 }
 
-function FarmStory({ origins }) {
-  return (
-    <section id="cau-chuyen" className="moc-home-story scroll-mt-32 bg-[#edf2e6] py-16 sm:py-20 lg:py-24" aria-labelledby="moc-home-story-title">
-      <div className="container grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16 xl:gap-24">
-        <Reveal className="relative min-w-0 pb-5 pr-5 sm:pb-7 sm:pr-7">
-          <div className="absolute bottom-0 right-0 h-4/5 w-4/5 rounded-[2rem] border-2 border-[#b5c7a2]" aria-hidden="true" />
-          <div className="group relative aspect-[1.08] overflow-hidden rounded-[2rem] rounded-tr-[6rem] shadow-lg sm:rounded-tr-[9rem]">
-            <img
-              src="/images/farm.jpg"
-              alt="Khung cảnh nông trại canh tác xanh tươi lành"
-              loading="lazy"
-              decoding="async"
-              width="800"
-              height="800"
-              className="h-full w-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-104"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#14331ebf] via-[#14331e22] to-transparent" aria-hidden="true" />
-            <div className="absolute inset-x-6 bottom-7 sm:inset-x-9 sm:bottom-9">
-              <span className="!mb-2 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-[#edf4df]">
-                <Leaf size={13} /> GẦN THIÊN NHIÊN HƠN
-              </span>
-              <p className="max-w-xs font-serif text-3xl font-medium leading-snug text-[#fffef5] sm:text-4xl">
-                Từ đất lành,<br />đến bữa ăn của bạn.
-              </p>
-            </div>
-          </div>
-        </Reveal>
+const storyStatement = 'Bữa ăn gần gũi bắt đầu từ những nguyên liệu bạn hiểu rõ. Xem nguồn gốc, đọc hồ sơ chứng nhận và đối chiếu quy cách trước khi lựa chọn.';
 
-        <Reveal delay={80} className="min-w-0">
-          <p className="!mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B4D2E]">
-            <Sprout size={16} strokeWidth={1.5} aria-hidden="true" /> CÂU CHUYỆN CỦA ORGANICFOOD.VN
-          </p>
-          <h2 id="moc-home-story-title" className="max-w-lg font-serif text-[32px] font-medium leading-[1.3] tracking-tight text-[#1B4D2E] sm:text-[40px] lg:text-[44px]">
-            Chọn thực phẩm.<br />
-            <em className="font-normal text-[#597543]">Chọn cả sự rõ ràng.</em>
-          </h2>
-          <p className="!mt-5 max-w-lg text-sm leading-8 text-[#516453]">
-            Bữa ăn gần gũi bắt đầu từ những nguyên liệu bạn hiểu rõ. Tại organicfood.vn, bạn có thể tìm hiểu nguồn gốc, xem hồ sơ chứng nhận và đối chiếu quy cách trước khi lựa chọn.
-          </p>
-          <p className="!mt-3 max-w-lg text-sm leading-8 text-[#516453]">
-            Chúng tôi dành một nơi riêng cho những thông tin ấy, để việc mua sắm mỗi ngày trở nên dễ dàng và có cơ sở hơn.
-          </p>
+function FarmStory({ origins }) {
+  const words = storyStatement.split(' ');
+  return (
+    <section id="cau-chuyen" className="home-story scroll-mt-32" aria-labelledby="moc-home-story-title">
+      <div className="home-story-scene">
+        <div className="home-story-frame">
+          <img src="/images/farm.jpg" alt="Cánh đồng lúc mặt trời lên" loading="lazy" decoding="async" width="1400" height="788" />
+          <h2 id="moc-home-story-title">Từ đất lành,<br />đến bữa ăn của bạn.</h2>
+        </div>
+      </div>
+      <div className="container home-story-body">
+        <p className="home-story-statement">
+          {words.map((word, index) => <span key={index} style={{ '--w': index / words.length }}>{word} </span>)}
+        </p>
+        <Reveal>
           <OriginChips origins={origins} />
-          <div className="!mt-8">
-            <EditorialLink to="/ve-cua-hang">Khám phá câu chuyện & nguồn gốc</EditorialLink>
-          </div>
+          <div className="!mt-8"><EditorialLink to="/ve-cua-hang">Khám phá câu chuyện & nguồn gốc</EditorialLink></div>
         </Reveal>
       </div>
     </section>
